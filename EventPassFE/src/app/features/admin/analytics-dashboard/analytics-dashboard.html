@@ -1,0 +1,96 @@
+<div class="dashboard-container">
+  <h1>Analytics Dashboard</h1>
+
+  <!-- Loading state -->
+  <div *ngIf="!analytics" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Connecting to real-time data...</p>
+  </div>
+
+  <!-- Dashboard content -->
+  <div *ngIf="analytics">
+    <!-- Stats grid -->
+    <div class="stats-grid">
+      <!-- Total Users -->
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-header">
+            <mat-icon class="stat-icon users">people</mat-icon>
+            <h3>Total Users</h3>
+          </div>
+          <div class="stat-value">{{ analytics.totalUsers }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Tickets Sold -->
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-header">
+            <mat-icon class="stat-icon tickets">confirmation_number</mat-icon>
+            <h3>Tickets Sold</h3>
+          </div>
+          <div class="stat-value">{{ analytics.totalTicketsSold }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Total Revenue -->
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-header">
+            <mat-icon class="stat-icon revenue">attach_money</mat-icon>
+            <h3>Total Revenue</h3>
+          </div>
+          <div class="stat-value">{{ totalRevenueFromSoldTickets | currency: 'EUR' }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Total Orders -->
+      <mat-card class="stat-card">
+        <mat-card-content>
+          <div class="stat-header">
+            <mat-icon class="stat-icon orders">shopping_cart</mat-icon>
+            <h3>Total Orders</h3>
+          </div>
+          <div class="stat-value">{{ analytics.totalOrders }}</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Top Events Table -->
+    <mat-card class="events-table-card">
+      <mat-card-header>
+        <mat-card-title>Top Events</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <table mat-table [dataSource]="analytics.topEvents" class="top-events-table">
+          <!-- Event Name Column -->
+          <ng-container matColumnDef="eventName">
+            <th mat-header-cell *matHeaderCellDef>Event Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.eventName }}</td>
+          </ng-container>
+
+          <!-- Tickets Sold Column -->
+          <ng-container matColumnDef="ticketsSold">
+            <th mat-header-cell *matHeaderCellDef>Tickets Sold</th>
+            <td mat-cell *matCellDef="let element">{{ element.ticketsSold }}</td>
+          </ng-container>
+
+          <!-- Revenue Column -->
+          <ng-container matColumnDef="revenue">
+            <th mat-header-cell *matHeaderCellDef>Revenue</th>
+            <td mat-cell *matCellDef="let element">{{ getEventRevenue(element) | currency: 'EUR' }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Live Indicator -->
+    <div class="live-indicator">
+      <div class="dot"></div>
+      <span>Live - updating every 5 seconds</span>
+    </div>
+  </div>
+</div>

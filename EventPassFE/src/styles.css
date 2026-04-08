@@ -1,0 +1,213 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+html.dark-theme body {
+	background: #0b0d12;
+	color: var(--mat-sys-on-surface);
+}
+
+html.dark-theme .admin-container,
+html.dark-theme .content-body,
+html.dark-theme .list-container,
+html.dark-theme .form-container,
+html.dark-theme .dashboard-container {
+  background: linear-gradient(135deg, #080a0f 0%, #0e1320 100%) !important;
+}
+
+html.dark-theme .enterprise-card,
+html.dark-theme .enterprise-list-card,
+html.dark-theme .stat-card,
+html.dark-theme .events-table-card,
+html.dark-theme .table-wrapper,
+html.dark-theme .content-header,
+html.dark-theme mat-card,
+html.dark-theme .mat-mdc-card,
+html.dark-theme .mat-mdc-dialog-surface {
+	background: #121722 !important;
+	color: var(--mat-sys-on-surface) !important;
+	border: 1px solid rgba(160, 178, 213, 0.18);
+}
+
+html.dark-theme .enterprise-table,
+html.dark-theme .mat-mdc-table,
+html.dark-theme .mat-mdc-paginator,
+html.dark-theme .mat-mdc-select-panel,
+html.dark-theme .mat-mdc-menu-panel {
+	background: #121722 !important;
+	color: var(--mat-sys-on-surface) !important;
+}
+
+html.dark-theme .enterprise-table th,
+html.dark-theme .mat-mdc-header-row,
+html.dark-theme .mat-mdc-header-cell {
+	background: #1a2130 !important;
+	color: #d3dcef !important;
+	border-bottom-color: #33405a !important;
+}
+
+html.dark-theme .enterprise-table td,
+html.dark-theme .mat-mdc-cell,
+html.dark-theme .mdc-data-table__cell,
+html.dark-theme .mat-mdc-row {
+	background: transparent !important;
+	color: var(--mat-sys-on-surface) !important;
+	border-bottom-color: #2b3447 !important;
+}
+
+html.dark-theme .table-row:hover,
+html.dark-theme .mat-mdc-row:hover,
+html.dark-theme .mat-mdc-option:hover {
+	background-color: #1d2535 !important;
+}
+
+html.dark-theme .field-icon,
+html.dark-theme .search-icon,
+html.dark-theme .date-cell,
+html.dark-theme .loading-text,
+html.dark-theme .empty-text {
+	color: var(--mat-sys-on-surface-variant) !important;
+}
+
+html.dark-theme .mat-mdc-form-field-subscript-wrapper,
+html.dark-theme .mdc-text-field,
+html.dark-theme .mat-mdc-text-field-wrapper,
+html.dark-theme .mdc-text-field--filled {
+	background-color: #151b28 !important;
+}
+
+html.dark-theme .mat-mdc-input-element,
+html.dark-theme .mat-mdc-select-value,
+html.dark-theme .mat-mdc-select-arrow,
+html.dark-theme .mat-mdc-option,
+html.dark-theme .mdc-list-item__primary-text {
+	color: var(--mat-sys-on-surface) !important;
+}
+
+html.dark-theme .mat-mdc-paginator-container,
+html.dark-theme .mat-mdc-paginator-page-size-label,
+html.dark-theme .mat-mdc-paginator-range-label,
+html.dark-theme .mat-icon {
+	color: var(--mat-sys-on-surface) !important;
+}
+
+html.dark-theme .mat-mdc-button,
+html.dark-theme .mat-mdc-raised-button,
+html.dark-theme .mat-mdc-outlined-button,
+html.dark-theme .mat-mdc-unelevated-button,
+html.dark-theme .mat-mdc-icon-button,
+html.dark-theme .mat-mdc-fab,
+html.dark-theme .mat-mdc-mini-fab,
+html.dark-theme button[mat-button],
+html.dark-theme button[mat-raised-button],
+html.dark-theme button[mat-stroked-button],
+html.dark-theme button[mat-flat-button],
+html.dark-theme button[mat-icon-button] {
+  color: #ffffff !important;
+}
+
+html.dark-theme .mat-mdc-button .mat-mdc-button-persistent-ripple,
+html.dark-theme .mat-mdc-raised-button .mdc-button__label,
+html.dark-theme .mat-mdc-outlined-button .mdc-button__label,
+html.dark-theme .mat-mdc-unelevated-button .mdc-button__label,
+html.dark-theme .mdc-button__label {
+  color: #ffffff !important;
+}
+
+html.dark-theme .mat-mdc-button mat-icon,
+html.dark-theme .mat-mdc-raised-button mat-icon,
+html.dark-theme .mat-mdc-outlined-button mat-icon,
+html.dark-theme .mat-mdc-unelevated-button mat-icon,
+html.dark-theme .mat-mdc-icon-button mat-icon {
+  color: #ffffff !important;
+}
+
+html.dark-theme a {
+	color: #93b5ff;
+}
+
+html.dark-theme a:hover {
+	color: #bfd4ff;
+}
+
+html.dark-theme :where(
+	.mat-mdc-button,
+	.mat-mdc-raised-button,
+	.mat-mdc-outlined-button,
+	.mat-mdc-unelevated-button,
+	.mat-mdc-icon-button,
+	.mat-mdc-fab,
+	.mat-mdc-mini-fab,
+	.mat-mdc-chip,
+	.mat-mdc-option,
+	.mat-mdc-menu-item,
+	.mat-mdc-list-item,
+	input,
+	textarea,
+	select,
+	button,
+	[tabindex]
+):focus-visible {
+	outline: 2px solid #6da0ff;
+	outline-offset: 2px;
+}
+
+html.dark-theme .mdc-notched-outline__leading,
+html.dark-theme .mdc-notched-outline__notch,
+html.dark-theme .mdc-notched-outline__trailing,
+html.dark-theme .mat-mdc-select-trigger {
+	border-color: rgba(177, 197, 233, 0.36) !important;
+}
+
+html.dark-theme .mat-mdc-form-field:hover .mdc-notched-outline__leading,
+html.dark-theme .mat-mdc-form-field:hover .mdc-notched-outline__notch,
+html.dark-theme .mat-mdc-form-field:hover .mdc-notched-outline__trailing,
+html.dark-theme .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+html.dark-theme .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+html.dark-theme .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+	border-color: #79a7ff !important;
+}
+
+html.dark-theme .mat-mdc-input-element::placeholder,
+html.dark-theme input::placeholder,
+html.dark-theme textarea::placeholder {
+	color: rgba(220, 230, 248, 0.62) !important;
+}
+
+html.dark-theme .mat-mdc-card,
+html.dark-theme mat-card,
+html.dark-theme .table-wrapper,
+html.dark-theme .enterprise-card,
+html.dark-theme .enterprise-list-card,
+html.dark-theme .events-table-card,
+html.dark-theme .stat-card {
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+html.dark-theme .mat-mdc-card:hover,
+html.dark-theme mat-card:hover,
+html.dark-theme .table-wrapper:hover,
+html.dark-theme .enterprise-card:hover,
+html.dark-theme .enterprise-list-card:hover {
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.44);
+}
+
+html.dark-theme ::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+html.dark-theme ::-webkit-scrollbar-track {
+	background: #0d1320;
+}
+
+html.dark-theme ::-webkit-scrollbar-thumb {
+	background: #28344c;
+	border-radius: 8px;
+	border: 2px solid #0d1320;
+}
+
+html.dark-theme ::-webkit-scrollbar-thumb:hover {
+	background: #35486a;
+}

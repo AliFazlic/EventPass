@@ -1,0 +1,152 @@
+<div class="form-container">
+  <mat-card class="enterprise-card" elevation="3">
+    <mat-card-header class="card-header">
+      <div class="header-content">
+        <mat-icon class="header-icon">person_add</mat-icon>
+        <div>
+          <mat-card-title class="card-title">Create Account</mat-card-title>
+          <mat-card-subtitle class="card-subtitle">Join us today! Please fill in your details</mat-card-subtitle>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content class="card-content">
+      <form class="enterprise-form" [formGroup]="registerForm" (ngSubmit)="registerUser()">
+        <div class="form-section">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field half-width">
+              <mat-label>First Name</mat-label>
+              <input 
+                matInput 
+                placeholder="Enter your first name" 
+                formControlName="firstName">
+              <mat-icon matPrefix class="field-icon">person</mat-icon>
+              <mat-error *ngIf="registerForm.controls.firstName.invalid && registerForm.controls.firstName.touched">
+                First name is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field half-width">
+              <mat-label>Last Name</mat-label>
+              <input 
+                matInput 
+                placeholder="Enter your last name" 
+                formControlName="lastName">
+              <mat-icon matPrefix class="field-icon">person</mat-icon>
+              <mat-error *ngIf="registerForm.controls.lastName.invalid && registerForm.controls.lastName.touched">
+                Last name is required
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Email Address</mat-label>
+            <input 
+              matInput 
+              type="email" 
+              placeholder="Enter your email"
+              formControlName="email">
+            <mat-icon matPrefix class="field-icon">email</mat-icon>
+            <mat-error *ngIf="registerForm.controls.email.invalid && registerForm.controls.email.touched">
+              Please enter a valid email address
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Password</mat-label>
+            <input 
+              matInput 
+              [type]="hidePassword ? 'password' : 'text'"
+              placeholder="Enter your password"
+              formControlName="password">
+            <mat-icon matPrefix class="field-icon">lock</mat-icon>
+            <button 
+              mat-icon-button 
+              matSuffix 
+              type="button" 
+              (click)="hidePassword = !hidePassword" 
+              aria-label="Toggle password visibility"
+              tabindex="-1">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="registerForm.controls.password.invalid && registerForm.controls.password.touched">
+              Password is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Confirm Password</mat-label>
+            <input 
+              matInput 
+              [type]="hideConfirmPassword ? 'password' : 'text'"
+              placeholder="Confirm your password"
+              formControlName="confirmPassword">
+            <mat-icon matPrefix class="field-icon">lock</mat-icon>
+            <button 
+              mat-icon-button 
+              matSuffix 
+              type="button" 
+              (click)="hideConfirmPassword = !hideConfirmPassword" 
+              aria-label="Toggle password visibility"
+              tabindex="-1">
+              <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="registerForm.controls.confirmPassword.invalid && registerForm.controls.confirmPassword.touched">
+              Please confirm your password
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        @if(!passwordValid) {
+        <mat-card class="warning-card">
+          <mat-card-content class="warning-content">
+            <mat-icon class="warning-icon">warning</mat-icon>
+            <span>Password must contain at least one uppercase letter and one special character.</span>
+          </mat-card-content>
+        </mat-card>
+        }
+
+        <div class="recaptcha-container">
+          <ngx-recaptcha2 
+            #captchaElem
+            [siteKey]="siteKey"
+            formControlName="recaptcha"
+            (success)="handleSuccess($event)"
+            (error)="handleError()"
+            (expire)="handleExpire()">
+          </ngx-recaptcha2>
+        </div>
+
+        @if(registerForm.controls.recaptcha.invalid && registerForm.controls.recaptcha.touched && !captchaToken) {
+        <mat-card class="warning-card">
+          <mat-card-content class="warning-content">
+            <mat-icon class="warning-icon">warning</mat-icon>
+            <span>Please complete the reCAPTCHA verification.</span>
+          </mat-card-content>
+        </mat-card>
+        }
+
+        <div class="form-actions">
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit" 
+            [disabled]="registerForm.invalid || isSubmitting"
+            class="primary-button">
+            <mat-icon>{{ isSubmitting ? 'hourglass_top' : 'person_add' }}</mat-icon>
+            {{ isSubmitting ? 'Creating...' : 'Create Account' }}
+          </button>
+        </div>
+
+        <mat-divider class="divider"></mat-divider>
+
+        <div class="footer-text">
+          <p class="info-text">
+            Already have an account?
+            <a routerLink="/auth/login" class="link" mat-button>Sign In</a>
+          </p>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

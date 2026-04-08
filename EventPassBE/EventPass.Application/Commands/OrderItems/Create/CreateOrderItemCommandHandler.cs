@@ -1,0 +1,43 @@
+using EventPass.Application.DTOs.OrderDTOs;
+using EventPass.Domain.Entities.OrderItems;
+using EventPass.Domain.Interfaces.Orders;
+using EventPass.Domain.Interfaces.Tickets;
+using MediatR;
+
+namespace EventPass.Application.Commands.OrderItems.Create
+{
+    public class CreateOrderItemCommandHandler : IRequestHandler<CreateOrderItemCommand, ResponseOrderItemDto>
+    {
+        IOrderItemsRepository _repository;
+        ITicketRepository _ticketRepository;
+        ITicketTypeRepository _ticketTypeRepository;
+
+        public CreateOrderItemCommandHandler(IOrderItemsRepository repository, ITicketRepository ticketRepository, ITicketTypeRepository ticketTypeRepository)
+        {
+            _repository = repository;
+            _ticketRepository = ticketRepository;
+            _ticketTypeRepository = ticketTypeRepository;
+        }
+
+        public async Task<ResponseOrderItemDto> Handle(CreateOrderItemCommand command, CancellationToken cancellationToken)
+        {
+            var ticket = await _ticketRepository.GetTicketByIdAsync(command.Dto.TicketId, cancellationToken);
+            var ticketType = await _ticketTypeRepository.GetTicketTypeByIdAsync((int)ticket.TicketTypeID, cancellationToken);
+            var newOrderItem = new OrderItem
+            {
+                PriceAtPurchase = ticketType.Price,
+                OrderID = command.Dto.OrderId,
+                TicketID = command.Dto.TicketId
+            };
+
+            var response = await _repository.AddOrderItemAsync(newOrderItem, cancellationToken);
+            return new ResponseOrderItemDto
+            {
+                Id = response.Id,
+                PriceAtPurchase = response.PriceAtPurchase,
+                OrderId = (int)response.OrderID,
+                TicketId = (int)response.TicketID
+            };
+        }
+    }
+}

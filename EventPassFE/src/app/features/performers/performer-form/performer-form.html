@@ -1,0 +1,35 @@
+<div class="form-container">
+  <mat-card class="enterprise-form-card" elevation="3">
+    <mat-card-header class="form-card-header">
+      <div class="header-content">
+        <div class="header-left">
+          <mat-icon class="header-icon">{{ isEditMode ? 'edit' : 'person_add' }}</mat-icon>
+          <div>
+            <mat-card-title class="form-card-title">{{ isEditMode ? 'Edit Performer' : 'Create Performer' }}</mat-card-title>
+            <mat-card-subtitle class="form-card-subtitle">{{ isEditMode ? 'Update performer information' : 'Add a new performer to the system' }}</mat-card-subtitle>
+          </div>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <div *ngIf="isLoading" class="loading-overlay">
+      <div class="loading-content">
+        <mat-spinner></mat-spinner>
+        <p class="loading-text">Loading form...</p>
+      </div>
+    </div>
+
+    <mat-card-content class="form-card-content" *ngIf="!isLoading">
+      <!-- Note: Social media links functionality simplified. 
+           To add social media management, consider creating a separate 
+           component or extending the dynamic form with FormArray support. -->
+      <app-dynamic-form
+        [questions]="questions"
+        [submitButtonText]="submitButtonText"
+        [loading]="isLoading"
+        (formSubmit)="onSubmit($event)"
+        (formCancel)="onCancel()"
+      ></app-dynamic-form>
+    </mat-card-content>
+  </mat-card>
+</div>

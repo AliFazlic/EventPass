@@ -1,0 +1,77 @@
+<div [formGroup]="form">
+  <div [ngSwitch]="question.controlType">
+    <!-- Textbox -->
+    <mat-form-field *ngSwitchCase="'textbox'" appearance="outline" class="full-width">
+      <mat-label>{{ question.label }}</mat-label>
+      <input
+        matInput
+        [formControlName]="question.key"
+        [id]="question.key"
+        [type]="question.type"
+        [placeholder]="question.placeholder"
+      />
+      <mat-error *ngIf="control?.invalid && control?.touched">
+        {{ getErrorMessage() }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Textarea -->
+    <mat-form-field *ngSwitchCase="'textarea'" appearance="outline" class="full-width">
+      <mat-label>{{ question.label }}</mat-label>
+      <textarea
+        matInput
+        [formControlName]="question.key"
+        [id]="question.key"
+        [placeholder]="question.placeholder"
+        rows="4"
+      ></textarea>
+      <mat-error *ngIf="control?.invalid && control?.touched">
+        {{ getErrorMessage() }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Dropdown -->
+    <mat-form-field *ngSwitchCase="'dropdown'" appearance="outline" class="full-width">
+      <mat-label>{{ question.label }}</mat-label>
+      <mat-select [formControlName]="question.key" [id]="question.key">
+        <mat-option *ngFor="let opt of question.options" [value]="opt.key">
+          {{ opt.value }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="control?.invalid && control?.touched">
+        {{ getErrorMessage() }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Date -->
+    <mat-form-field *ngSwitchCase="'date'" appearance="outline" class="full-width">
+      <mat-label>{{ question.label }}</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [formControlName]="question.key"
+        [id]="question.key"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="control?.invalid && control?.touched">
+        {{ getErrorMessage() }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Number -->
+    <mat-form-field *ngSwitchCase="'number'" appearance="outline" class="full-width">
+      <mat-label>{{ question.label }}</mat-label>
+      <input
+        matInput
+        type="number"
+        [formControlName]="question.key"
+        [id]="question.key"
+        [placeholder]="question.placeholder"
+      />
+      <mat-error *ngIf="control?.invalid && control?.touched">
+        {{ getErrorMessage() }}
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
